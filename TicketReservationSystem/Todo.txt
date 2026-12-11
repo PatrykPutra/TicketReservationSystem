@@ -1,4 +1,7 @@
-﻿+ Change TicketsController Authorization to AllowAnonymous for GetTicketByEvent and GetById methods
+﻿- When reservation is released by cron job due to expiration, SocialEvent entity AvailableTickets property should be updated to reflect the released ticket
+
+
++ Change TicketsController Authorization to AllowAnonymous for GetTicketByEvent and GetById methods
 + TicketController Reserve and Cancel methods should verify if userId matches JWT claim userId
 + TicketController Reserve and Cancel methods should verify if ticketId from request matches ticketId from path parameter
 + UserController GetUser method should verify if provided userId matches JWT claim userId

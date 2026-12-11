@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
@@ -55,6 +56,16 @@ builder.Services.AddCors(options =>
     });
 });
 
+// to make scalar send requests over https
+builder.Services.Configure<ForwardedHeadersOptions>(options =>
+{
+    //https://learn.microsoft.com/en-us/azure/container-apps/dotnet-overview#define-x-forwarded-headers
+    options.ForwardedHeaders =
+        ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
+    options.KnownIPNetworks.Clear();
+    options.KnownProxies.Clear();
+});
+
 var app = builder.Build();
 
 using var scope = app.Services.CreateScope();
@@ -78,7 +89,7 @@ if (app.Environment.IsDevelopment())
 }
 
 app.MapOpenApi(); // Just for demonstration purposes, remove this line in production
-
+app.UseForwardedHeaders(); // to make scalar send requests over https
 app.MapScalarApiReference();
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseCors("DefaultPolicy");
